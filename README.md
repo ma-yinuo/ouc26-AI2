@@ -4,6 +4,8 @@
 
 实验一从[最终联调README](lab1/README.md)开始。IDEA打开 `lab1/WattAi`，使用共享运行配置；终端统一使用 `lab1/tools/run-final-tests.ps1`。D先运行Solve生成真实路径，再读取控制台的 `PLAYER_INPUT` 目录。播放器构建、真实路径校验和启动步骤均见实验一README。
 
+实验二是 SVM 图像分类。用 PyCharm 打开 `lab2/svm_project`，环境配置、运行命令和组内协作流程见 [Lab 2 实验说明](lab2/svm_project/README.md)。
+
 ## 文件夹说明
 
 | 目录 | 作用 |

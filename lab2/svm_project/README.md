@@ -29,14 +29,25 @@ svm_project/
 
 ## 2　环境与数据
 
-建议 Python 3.10 或更新版本。已存在可用虚拟环境时直接使用，不必重建。首次配置示例（Windows PowerShell）：
+用 PyCharm 打开 `lab2/svm_project`，以下运行命令均在这个目录执行。建议使用 Python 3.10 或更新版本。已有适合本项目的 `.venv` 或独立 Conda 环境时，可以直接选用。
+
+首次用 `.venv` 配置时，在 Windows PowerShell 执行：
 
 ```powershell
 python -m venv .venv
-.venv/Scripts/python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-下文的 python 指安装好依赖的环境；未激活环境时可替换为 `.venv/Scripts/python.exe`。无需 TensorFlow 或 GPU。digits 随 scikit-learn 安装，Fashion-MNIST 可显式下载或读取本地文件。
+在 PyCharm 中将项目解释器选为 `.venv/Scripts/python.exe`。使用 Conda 的同学可以选择独立 Conda 环境，在终端激活后用 `python -m pip install -r requirements.txt` 安装依赖。下文的 `python` 指已选定的项目环境。如果 PowerShell 未激活 `.venv`，把 `python` 换成 `.\.venv\Scripts\python.exe` 即可。
+
+在项目环境中确认依赖可以导入，并跑一次 Task 1：
+
+```powershell
+python -c "import numpy, pandas, sklearn, skimage, matplotlib, joblib; print('OK')"
+python main.py --task 1 --stage validate
+```
+
+Task 1 的验证结果默认保存在 `results/task1/`。实验可在普通 CPU 上运行。数字数据随 scikit-learn 提供，Fashion-MNIST 可以下载或读取本地文件，见下方 Task 3 示例。
 
 ## 3　运行三个 Task
 
@@ -50,7 +61,7 @@ python main.py --task 1 --stage validate
 
 ### Task 2　对照、选参、最终测试
 
-按顺序执行：
+先运行 `validate`。完成验证错例分析和自主策略对照、锁定最终方案后，再依次运行 `refit` 和 `test`：
 
 ```powershell
 python main.py --task 2 --stage validate
@@ -66,7 +77,7 @@ python main.py --task 2 --stage test
 
 ### Task 3　服装分类
 
-第一次运行，可下载官方四个 IDX.gz 文件并进行验证：
+第一次运行，可下载官方四个 IDX.gz 文件并进行验证。`refit` 和 `test` 同样留到完成自主策略对照、锁定方案之后：
 
 ```powershell
 python main.py --task 3 --stage validate --download
@@ -74,7 +85,7 @@ python main.py --task 3 --stage refit
 python main.py --task 3 --stage test
 ```
 
-数据默认在 datasets/fashion/。已有其他位置的数据时，在三个阶段均加相同的 `--data-dir`；例如：
+数据默认在 `datasets/fashion/`。已有本地数据时，让 `--data-dir` 指向存放四个 `.gz` 文件的目录，三个阶段均传入相同路径。若已解压官方仓库到 `lab2/fashion-mnist-master`，可使用 `--data-dir "../fashion-mnist-master/data/fashion"`。例如：
 
 ```powershell
 python main.py --task 3 --stage validate --data-dir "D:/datasets/fashion"
@@ -140,3 +151,19 @@ python -m unittest discover -s checks -v
 ```
 
 检查内容包括：重训只用训练＋验证数据、test 不调用 fit、重训后修改选定配置会被拒绝、数据变化会被拒绝，以及 Task 1 不允许测试。完整数据的重构前后对照结果见 VERIFICATION.md。
+
+## 7　组内共同规范
+
+**Git 协作。**从仓库根目录更新 `main`，再创建自己的 `lab2/<主题>` 分支。日常推送到自己的分支，向 `main` 开 PR，由组长审阅和合并。以下以 `lab2/validation-notes` 为例：
+
+```powershell
+git switch main
+git pull --ff-only origin main
+git switch -c lab2/validation-notes
+```
+
+提交时只暂存本次涉及的文件，用 `git status` 和 `git diff --cached --stat` 核对范围。PR 写清改动、复现命令、验证结果和待解决问题。虚拟环境、个人 IDE 配置、下载的 Fashion-MNIST 数据、模型和原始运行结果留在本机。共享结果时，提交报告中使用的表格和图，并附复现信息。
+
+**实验对照。**保持默认随机种子 `42` 和固定划分，使用同一批训练和验证样本做对照，每组比较只改变要检验的条件。同一次实验的 `validate`、`refit`、`test` 使用相同的数据路径和输出目录，新实验另设 `--output`。Task 2 和 Task 3 先用验证错例或混淆矩阵提出自主策略，在同一验证集比较改进前后效果。Task 3 从验证集找两组容易混淆的类别，比较这些类别的错分变化。锁定方案后才合并训练集与验证集重训并做最终测试。标准化和 PCA 只在当前训练数据上拟合，测试集只用于最终评价。
+
+**结果与报告。**统一记录数据来源和划分、关键参数、特征维数、Accuracy、Macro-F1、训练耗时和运行设备。用混淆矩阵和错例说明模型容易在哪些类别上出错，同时保留未提升或出现退步的结果。让组员能根据报告里的命令和配置复现主要表格与图。
