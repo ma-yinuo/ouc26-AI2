@@ -58,3 +58,12 @@ Thumbs.db
 /stage2_output/
 /lab1/WattAi/stage2_records.csv
 /lab1/WattAi/stage2_output/
+
+# Lab 2: downloadable data, split indices, generated results and models
+/lab2/fashion-mnist-master/
+/lab2/fashion-mnist-master.zip
+/lab2/svm_project/datasets/
+/lab2/svm_project/results/
+/lab2/**/*.joblib
+/lab2/**/.pytest_cache/
+/lab2/**/.ipynb_checkpoints/
