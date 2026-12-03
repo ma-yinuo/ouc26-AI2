@@ -1,0 +1,3 @@
+"模型","最终配置","Accuracy","Macro-F1","重训耗时秒","代码提交号","数据指纹","状态"
+"数字基线","线性SVM；C=1；8×8原始像素展平","","","","","00b3aab1cf082d494d0ba96cf41f6b9c0c3ab9beece2f9f15bbf38319ac960fa","待锁定方案后运行refit和test"
+"锁定的最终模型","","","","","","00b3aab1cf082d494d0ba96cf41f6b9c0c3ab9beece2f9f15bbf38319ac960fa","待组长确认最终方案后运行refit和test"
