@@ -1,4 +1,0 @@
-﻿model,parameters,dimensions,accuracy,macro_f1,errors
-baseline,"{""C"": 1, ""feature"": ""pixels"", ""kernel"": ""linear""}",784,0.8225,0.8229785616869968,355
-hog_reference,"{""C"": 1, ""feature"": ""hog"", ""kernel"": ""linear""}",1296,0.8515,0.8506847035991882,297
-selected,"{""C"": 0.1, ""feature"": ""hog"", ""kernel"": ""linear""}",1296,0.8775,0.8767979239620466,245

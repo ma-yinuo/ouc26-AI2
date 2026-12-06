@@ -70,7 +70,7 @@
 | 5 | **HOG** | **linear** | **0.1** | **1,296** | **0.8775** | **0.8768** | **8.65** |
 | 6 | HOG     | linear     | 10      | 1,296     | 0.8365     | 0.8349     | 9.23     |
 
-两点值得写进报告：其一，两种特征的最优 `C` 都偏小（0.1），说明 28×28 服装图像在像素/HOG 空间里近似线性可分但边界不锐利，放大 `C` 只会让间隔变窄、验证分数下降（像素 0.8109、HOG 0.8349）；其二，`C=0.1` 的 HOG 相对 `C=1` 再涨 2.61 个百分点 Macro-F1，但两次运行耗时几乎相同（8.65s vs 8.91s），这部分收益几乎是免费的。
+在这次划分和搜索范围内，像素和 HOG 都在 `C=0.1` 时取得最高的验证 Macro-F1。HOG 从 `C=1` 改为 `C=0.1` 后，Macro-F1 提高 2.61 个百分点，两次实测训练耗时接近（8.65s 和 8.91s）。
 
 因此 **`selected` = HOG + linear + C=0.1**（验证 0.8775 / 0.8768），**`hog_reference` = HOG + linear + C=1**（固定对照中的 HOG 方案，不依赖搜索）。参照方案之所以取后者而不是 `selected`，是为了让组长做错例分析、D 做策略前后对照时有一个「不随搜索浮动」的共同基准；`selected` 作为更强的一档同时在交接材料中给出，D 若把策略建在它之上，也可直接对比。
 
@@ -82,7 +82,7 @@ Task 2 在数字上验证过的三项手段是：RBF 核、标准化、PCA 降�
 python main.py --task 3 --stage validate --extended --output results/task3_extended
 ```
 
-扩展组固定「像素 → StandardScale*r → PCA(95%) → RBF」，只变 `C ∈ {1,10}`、`gamma ∈ {scale, 0.01}` 共 4 组，加上原有 6 组*共 10 组（[`results/extended_validation.csv`](results/extended_validation.csv)）。
+扩展组固定「像素 → StandardScaler → PCA(95%) → RBF」，只变 `C ∈ {1,10}`、`gamma ∈ {scale, 0.01}`，新增 4 组，加上原有 6 组共 10 组（[`results/extended_validation.csv`](results/extended_validation.csv)）。
 
 | 特征     | 核      | C   | gamma | 标准化 | PCA | 维度    | Accuracy   | Macro-F1   | 拟合耗时(s) |
 | ------ | ------ | --- | ----- | --- | --- | ----- | ---------- | ---------- | ------- |
@@ -99,7 +99,7 @@ python main.py --task 3 --stage validate --extended --output results/task3_exten
 
 1. **标准化 + PCA + RBF 确实能救回像素特征。** 像素线性基线只有 0.8230，接上这套流程后升到 0.8672（+4.42 个百分点），特征维数反而从 784 降到 241。
 2. **但仍不足以超过 HOG。** 最好的 RBF 组合比 HOG `C=1` 高 1.65 个百分点，却比 HOG `C=0.1` 低 0.96 个百分点；也就是说，在同等调参努力下，方向梯度特征比「像素 + 核技巧」更适合服装轮廓。
-3. **`gamma` 是这套流程的敏感点。** 标准化后各维方差为 1，`gamma="scale"` 约为 1/(241×1)≈0.004，与数据尺度匹配；改用 `gamma=0.01` 后模型过平滑，Macro-F1 掉到 0.78 左右，且耗时没有下降。Task 2 的结论「gamma 需与标准化后的尺度一起看」在服装上同样成立。
+3. **这四组实验对 `gamma` 较敏感。** `gamma="scale"` 按 SVC 实际接收的训练特征计算，即 `1 / (特征维数 × PCA 输出的整体方差)`。在相同划分上复核，PCA 后为 241 维，整体方差约为 3.09，对应 `gamma≈0.00134`。设为 `0.01` 后 RBF 核更窄，两组验证 Macro-F1 都下降。耗时随 `C` 而异：`C=1` 时由 12.66s 升至 22.94s，`C=10` 时由 13.11s 降至 8.65s。
 
 PCA 只在新训练集上拟合、`gamma="scale"` 由训练数据计算，验证集只用于打分，符合实验规范。扩展候选的两行 HOG 对照与基础运行分数完全一致，说明两次运行共用同一划分与样本（耗时因机器负载不同，不作比较）。
 
@@ -126,22 +126,11 @@ HOG 的收益主要落在上装与外套一类（T-shirt、Pullover、Coat、Dre
 
 ## 7　向组长与 D 的交接
 
-交接材料位于 `lab2/handoff/task3_reference_C/`（相对本目录 `../../handoff/task3_reference_C/`），供组长与 D 直接取用。提交规范默认逐样本预测与图片留在本机，是否随本次交付一并入库由组长决定；下面列出的文件、列含义与定位规则在两种做法下都适用。
+仓库保留[参照配置](results/reference_config.json)、[验证汇总](results/reference_summary.csv)和[交接摘要](../../../handoff/task3_reference_C/README.md)。完整逐样本预测和 297 张参照错例图通过本地交接包供组长和 D 使用，默认再生成到 `lab2/.local/task3_reference_C/`。
 
-| 文件                                                    | 内容                                                                                                            |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `reference_config.json`                               | 参照模型 `hog_reference` 与 `selected` 的完整配置、数据指纹与四个数据文件 SHA-256、划分规则、HOG 设置、软件版本、git 提交号                          |
-| `predictions_hog_reference.csv`                       | 2,000 条验证样本：`val_index`、`global_train_index`、`image_offset`/`label_offset`、真实与预测类别编号/名称、是否正确、SVC 判决分数与 margin |
-| `predictions_selected.csv`、`predictions_baseline.csv` | 同上，分别对应 `C=0.1` 与像素基线，供 D 做策略前后对照                                                                             |
-| `errors_hog_reference.csv` 等                          | 仅错分样本；参照模型 297 条、`selected` 245 条、像素基线 355 条                                                                  |
-| `images_hog_reference/`                               | 参照模型 297 张错例 PNG，文件名含 `val` 行号、官方行号、真实与预测类别                                                                   |
-| `summary.csv`                                         | 三个模型在验证集上的 Accuracy、Macro-F1、错误数、维数                                                                           |
+**给组长。** 以 `hog_reference` 的验证预测为准，把两个方向的错分次数相加后排序，取前两组。比例以各方向的真实类别验证样本数为分母，本次每类均为 200 张。统计示例、计数和代表性样例见交接摘要。
 
-**样本定位规则。** `global_train_index` 就是官方 `train-images-idx3-ubyte.gz` 解码后数组（形状 60000×28×28）的行号，`X = read_idx(...)` 后直接 `X[global_train_index]` 即可取回原图；`image_offset = 16 + 784 × index`、`label_offset = 8 + index` 是解码缓冲区的字节偏移，便于不加载整份数据时定位。行号由固定种子重放抽样过程重建，并与 `svm_project/results/task3/indices.npz` 的 `val` 逐元素比对通过（`tools/export_handoff.py:rebuild_split`）。
-
-**给组长的建议用法。** 直接对 `errors_hog_reference.csv` 按 `class_a → class_b` 统计，取双向总数最大的两组；`images_hog_reference/` 里已按真实/预测类别命名，选图不需要再解码 IDX。若要展示「参照 vs 最优线性」的差别，可对照 `predictions_selected.csv` 的 `correct` 列。
-
-**给 D 的接口。** 参照模型固定为 `hog_reference`（HOG + linear + `C=1`，1,296 维），策略实验在同一验证集、同一 2,000 条样本上比较；`svm_project/results/task3/selected_config.json` 里的 `baseline`/`hog_reference`/`selected` 三份配置可直接被 `refit` 读取。C 未改动 `main.py` 与 `tasks/task3.py`，两个新增脚本只在本目录下读取结果与数据，不参与主流程；若 D 需要把验证预测写进入口，属于 `tasks/task3.py` 的改动，按分工由 D 处理。
+**给 D。** 策略前后沿用固定参照 `hog_reference`（HOG + linear + `C=1`，1,296 维）、同一验证划分及同两组易混类别。另有 `selected`（HOG + linear + `C=0.1`）可作为额外对照；报告时单独标明参照方案。Task 3 主入口仍由 D 负责接入自主策略。
 
 ## 8　复现
 
@@ -153,10 +142,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe main.py --task 3 --stage validate --download
 ```
 
-数据也可改用本地目录（三个阶段须一致）：`--data-dir "../fashion-mnist-master/fashion-mnist-master/data/fashion"`。基础对照与选参：
+数据也可用本地目录（以下相对路径从 `lab2/svm_project` 出发）：
 
 ```powershell
-python main.py --task 3 --stage validate
+python main.py --task 3 --stage validate --data-dir "../fashion-mnist-master/data/fashion"
 ```
 
 Task 2 方法迁移（独立目录，避免与基础选参混在一起归因）：
@@ -165,15 +154,15 @@ Task 2 方法迁移（独立目录，避免与基础选参混在一起归因）�
 python main.py --task 3 --stage validate --extended --output results/task3_extended
 ```
 
-本目录表格、交接文件与图的再生成（在 `lab2` 下执行）：
+使用本地数据时，扩展命令同样加上 `--data-dir "../fashion-mnist-master/data/fashion"`。完成基础和扩展验证后，在 `lab2` 下依次执行：
 
 ```
+./svm_project/.venv/Scripts/python.exe report/task3/baseline/tools/export_handoff.py
 ./svm_project/.venv/Scripts/python.exe report/task3/baseline/tools/make_selection_table.py
 ./svm_project/.venv/Scripts/python.exe report/task3/baseline/tools/make_figures.py
-./svm_project/.venv/Scripts/python.exe report/task3/baseline/tools/export_handoff.py
 ```
 
-`export_handoff.py` 会重新拟合三个模型并校验验证分数与 `selected_config.json` 记录完全一致后才写出交接文件；不一致会直接报错停止，不会产出不可信的定位信息。
+如果没有把数据下载到默认位置，给 `export_handoff.py` 加 `--data-dir "fashion-mnist-master/data/fashion"`（此处从 `lab2` 出发）。脚本核对数据指纹和验证索引，重新拟合三个验证模型，并核对 `selected` 的验证准确率与原记录一致。完整交接文件写入本地忽略目录，报告汇总表写入本目录的 `results/`。
 
 运行设备与版本：Windows 11（10.0.26200），Intel64 Family 6 Model 183（普通笔记本 CPU，无 GPU）；Python 3.13.14、numpy 2.5.5、scikit-learn 1.9.1、scikit-image 0.26.0、matplotlib 3.11.2。代码基线提交 `a38cb19`（本目录新增文件未提交，由本人另行推送）。
 
@@ -192,7 +181,7 @@ report/task3/baseline/
 │   ├── reference_summary.csv       # 三个模型的验证汇总
 │   └── reference_config.json       # 参照配置与数据指纹
 ├── figures/                        # 样例、固定对照、选参、方法迁移、逐类 F1
-└── tools/                          # 三个只读脚本：选参汇总表、图表、交接材料
+└── tools/                          # 生成选参汇总表、图表和本地交接材料
 ```
 
 - 只做了验证阶段：`refit`/`test` 由 D 在方案锁定后执行，本目录**没有**任何测试集数字，`test_results.csv` 也不在本目录。

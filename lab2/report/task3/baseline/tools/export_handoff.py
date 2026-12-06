@@ -9,7 +9,7 @@
 1) --report-dir  报告用精选表格（可入库）
 2) --handoff-dir 逐样本验证预测、样本定位与错例 PNG（仅本地共享给组长，不入库）
 
-用法（在仓库根目录或任意目录执行均可）：
+用法（在 lab2 目录执行）：
     python report/task3/baseline/tools/export_handoff.py
 """
 import argparse
@@ -90,8 +90,8 @@ def scores(model, X):
     return top1, margin
 
 
-def export(handoff_dir, report_dir):
-    cfg = get_task_config(3, output=BASE_OUTPUT)
+def export(handoff_dir, report_dir, data_dir=None):
+    cfg = get_task_config(3, output=BASE_OUTPUT, data_dir=data_dir)
     bundle = load_fashion_data(cfg)
     selection = json.loads((BASE_OUTPUT / "selected_config.json").read_text(encoding="utf-8"))
     if bundle.signature != selection["data_fingerprint"]:
@@ -221,8 +221,11 @@ def export(handoff_dir, report_dir):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--handoff-dir", type=Path,
-                        default=LAB2 / "handoff/task3_reference_C")
+                        default=LAB2 / ".local/task3_reference_C")
     parser.add_argument("--report-dir", type=Path,
                         default=LAB2 / "report/task3/baseline")
+    parser.add_argument("--data-dir", type=Path,
+                        help="包含四个 Fashion-MNIST IDX.gz 文件的目录；与 validate 一致")
     args = parser.parse_args()
-    export(args.handoff_dir.resolve(), args.report_dir.resolve())
+    data_dir = args.data_dir.resolve() if args.data_dir else None
+    export(args.handoff_dir.resolve(), args.report_dir.resolve(), data_dir)
