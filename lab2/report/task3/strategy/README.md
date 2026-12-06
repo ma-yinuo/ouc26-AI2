@@ -44,7 +44,7 @@ python main.py --task 3 --stage test     --output results/task3_final
 
 - Python 3.12.7（Anaconda）；scikit-learn 1.5.1；scikit-image 0.24.0；numpy 1.26.4；pandas 2.2.2；
   matplotlib 3.9.2；joblib 1.4.2。Windows 11（10.0.26300），Intel Core i9-14900HX（CPU）。
-- 分支 `lab2/D-strategy`，基于 `main` 的 `faea009`（已含 #26、#27）。代码提交号：___（提交后回填）。
+- 分支 `lab2/D-strategy`，基于 `main` 的 `faea009`（已含 #26、#27）。代码提交号：`2810b79`。
 - Fashion-MNIST 官方 IDX 文件；每类抽 1,000 张作开发集（8,000 训练 / 2,000 验证），官方测试集每类抽 200 张
   （共 2,000 张），种子 42。数据指纹 `32810c6e45c28c8487d9717aac075f6674d0063ee68453fc2943f129d7a8e443`，
   与 C 的参照和组长的错例分析一致。
@@ -263,4 +263,4 @@ Trouser → Dress（细长且中间无缝隙的裤子）和 Shirt → Coat（深
 - [x] 锁定策略配置，执行 `refit → test`。
 - [x] 像素基线与最终模型的测试对照、分类报告、混淆矩阵，以及至少 8 张测试错例和原因分析。
 - [ ] 组长确认锁定配置和本节结论。
-- [ ] 提交后回填代码提交号。
+- [x] 提交后回填代码提交号。
