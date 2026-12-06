@@ -1,0 +1,56 @@
+{
+  "model": "strategy",
+  "pairs": [
+    [
+      0,
+      6
+    ],
+    [
+      2,
+      6
+    ]
+  ],
+  "rule": "each direction: first 2 errors in test order",
+  "items": [
+    {
+      "test_index": 198,
+      "true": "T-shirt/top",
+      "predicted": "Shirt"
+    },
+    {
+      "test_index": 259,
+      "true": "T-shirt/top",
+      "predicted": "Shirt"
+    },
+    {
+      "test_index": 173,
+      "true": "Shirt",
+      "predicted": "T-shirt/top"
+    },
+    {
+      "test_index": 304,
+      "true": "Shirt",
+      "predicted": "T-shirt/top"
+    },
+    {
+      "test_index": 88,
+      "true": "Pullover",
+      "predicted": "Shirt"
+    },
+    {
+      "test_index": 117,
+      "true": "Pullover",
+      "predicted": "Shirt"
+    },
+    {
+      "test_index": 268,
+      "true": "Shirt",
+      "predicted": "Pullover"
+    },
+    {
+      "test_index": 579,
+      "true": "Shirt",
+      "predicted": "Pullover"
+    }
+  ]
+}

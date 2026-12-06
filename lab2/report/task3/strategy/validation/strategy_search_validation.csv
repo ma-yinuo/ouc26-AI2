@@ -1,0 +1,17 @@
+﻿model,parameters,dimensions,accuracy,macro_f1,fit_seconds
+hog_C0.01,"{""C"": 0.01, ""feature"": ""hog"", ""kernel"": ""linear""}",1296,0.865,0.8641434440079119,7.388187799951993
+hog_C0.1,"{""C"": 0.1, ""feature"": ""hog"", ""kernel"": ""linear""}",1296,0.8775,0.8767979239620466,6.065882300026715
+hog_C1,"{""C"": 1, ""feature"": ""hog"", ""kernel"": ""linear""}",1296,0.8515,0.8506847035991882,5.998847500071861
+hog_C10,"{""C"": 10, ""feature"": ""hog"", ""kernel"": ""linear""}",1296,0.8365,0.8348507456634886,6.039594200090505
+hog_pixels_C0.01,"{""C"": 0.01, ""feature"": ""hog_pixels"", ""kernel"": ""linear""}",1537,0.8755,0.8756070503578908,7.046511000022292
+hog_pixels_C0.1,"{""C"": 0.1, ""feature"": ""hog_pixels"", ""kernel"": ""linear""}",1537,0.872,0.8717261087559718,7.282552199903876
+hog_pixels_C1,"{""C"": 1, ""feature"": ""hog_pixels"", ""kernel"": ""linear""}",1537,0.8545,0.8546287457840467,7.628215400036424
+hog_pixels_C10,"{""C"": 10, ""feature"": ""hog_pixels"", ""kernel"": ""linear""}",1537,0.8535,0.853566453092667,9.637071900069714
+hog_pixels_std_C0.01,"{""C"": 0.01, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""standardize"": true}",1537,0.8725,0.8718548051734472,9.280880900099874
+hog_pixels_std_C0.1,"{""C"": 0.1, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""standardize"": true}",1537,0.862,0.8615702573109623,7.959273700020276
+hog_pixels_std_C1,"{""C"": 1, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""standardize"": true}",1537,0.862,0.8615702573109623,7.725131800048985
+hog_pixels_std_C10,"{""C"": 10, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""standardize"": true}",1537,0.862,0.8615702573109623,7.62071350007318
+hog_pixels_bal_C0.01,"{""C"": 0.01, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""pixel_balance"": true}",1537,0.8845,0.8831346709876847,7.824398500029929
+hog_pixels_bal_C0.1,"{""C"": 0.1, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""pixel_balance"": true}",1537,0.893,0.8925248394065196,7.257388100028038
+hog_pixels_bal_C1,"{""C"": 1, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""pixel_balance"": true}",1537,0.869,0.8686585182260776,7.267996300011873
+hog_pixels_bal_C10,"{""C"": 10, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""pixel_balance"": true}",1537,0.8655,0.8649024064928389,6.91345479991287

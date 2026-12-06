@@ -1,0 +1,13 @@
+﻿model,true_id,true_class,support,correct,T-shirt/top,Trouser,Pullover,Dress,Coat,Sandal,Shirt,Sneaker,Bag,Ankle boot
+baseline,0,T-shirt/top,200,162,162,0,3,10,0,0,22,0,3,0
+baseline,2,Pullover,200,150,8,1,150,4,20,0,16,0,1,0
+baseline,6,Shirt,200,101,36,1,26,11,22,0,101,0,3,0
+hog_reference,0,T-shirt/top,200,167,167,0,5,2,1,0,23,0,2,0
+hog_reference,2,Pullover,200,164,2,0,164,2,13,0,19,0,0,0
+hog_reference,6,Shirt,200,128,28,2,16,8,14,0,128,0,4,0
+selected,0,T-shirt/top,200,168,168,0,2,6,1,0,21,0,2,0
+selected,2,Pullover,200,164,1,0,164,2,14,0,19,0,0,0
+selected,6,Shirt,200,134,21,2,14,8,16,0,134,0,5,0
+strategy,0,T-shirt/top,200,165,165,0,4,5,0,0,23,0,3,0
+strategy,2,Pullover,200,166,4,0,166,2,8,0,20,0,0,0
+strategy,6,Shirt,200,139,21,1,13,7,17,0,139,0,2,0

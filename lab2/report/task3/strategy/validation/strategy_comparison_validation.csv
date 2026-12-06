@@ -1,0 +1,4 @@
+﻿model,parameters,dimensions,accuracy,macro_f1,fit_seconds
+hog_C1,"{""C"": 1, ""feature"": ""hog"", ""kernel"": ""linear""}",1296,0.8515,0.8506847035991882,5.998847500071861
+hog_C0.1,"{""C"": 0.1, ""feature"": ""hog"", ""kernel"": ""linear""}",1296,0.8775,0.8767979239620466,6.065882300026715
+hog_pixels_bal_C0.1,"{""C"": 0.1, ""feature"": ""hog_pixels"", ""kernel"": ""linear"", ""pixel_balance"": true}",1537,0.893,0.8925248394065196,7.257388100028038

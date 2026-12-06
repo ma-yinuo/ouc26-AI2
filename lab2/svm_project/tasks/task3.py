@@ -6,6 +6,7 @@ from train import search_parameters, freeze_selection, refit_final_models
 from test import evaluate_test
 from utils import save_table
 from visualize import data_summary
+from tasks.task3_strategy import run_strategy_comparison, analyze_test, LOCKED_STRATEGY
 
 
 def validate(cfg, data):
@@ -23,8 +24,11 @@ def validate(cfg, data):
                                      data.train, data.validation, cfg.selection_metric)
     save_table(cfg.output / "feature_comparison.csv", rows[:2])
     save_table(cfg.output / "search_validation.csv", rows)
+    # "selected" 仍是 C 的选参结果；"strategy" 是 D 锁定的自主策略，二者一起 refit/test。
     freeze_selection(cfg, data, candidates, rows, winner,
-                     {"baseline": baseline, "hog_reference": hog_baseline})
+                     {"baseline": baseline, "hog_reference": hog_baseline,
+                      "strategy": LOCKED_STRATEGY})
+    run_strategy_comparison(cfg, data)
 
 
 def run(cfg, stage):
@@ -36,3 +40,4 @@ def run(cfg, stage):
         refit_final_models(cfg, data)
     else:
         evaluate_test(cfg, data)
+        analyze_test(cfg, data)

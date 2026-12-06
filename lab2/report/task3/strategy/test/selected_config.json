@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "task": 3,
+  "dataset": "fashion",
+  "data_fingerprint": "32810c6e45c28c8487d9717aac075f6674d0063ee68453fc2943f129d7a8e443",
+  "pipeline_settings": {
+    "dataset": "fashion",
+    "hog": {
+      "orientations": 9,
+      "pixels_per_cell": [
+        4,
+        4
+      ],
+      "cells_per_block": [
+        2,
+        2
+      ],
+      "block_norm": "L2-Hys"
+    }
+  },
+  "models": {
+    "baseline": {
+      "feature": "pixels",
+      "kernel": "linear",
+      "C": 1
+    },
+    "hog_reference": {
+      "feature": "hog",
+      "kernel": "linear",
+      "C": 1
+    },
+    "strategy": {
+      "feature": "hog_pixels",
+      "kernel": "linear",
+      "C": 0.1,
+      "pixel_balance": true
+    },
+    "selected": {
+      "feature": "hog",
+      "kernel": "linear",
+      "C": 0.1
+    }
+  },
+  "selection_rule": "max validation macro_f1, ties: first candidate",
+  "validation_result": {
+    "model": "candidate_4",
+    "parameters": "{\"C\": 0.1, \"feature\": \"hog\", \"kernel\": \"linear\"}",
+    "dimensions": 1296,
+    "accuracy": 0.8775,
+    "macro_f1": 0.8767979239620466,
+    "fit_seconds": 5.873907299945131
+  }
+}
