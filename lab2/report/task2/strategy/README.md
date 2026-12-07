@@ -66,9 +66,9 @@ A 的错例分析指出 5→7/9、8/6→4、9→1，并观察到倾斜、断笔�
 | 搜索冠军（最终） | RBF，C=10，gamma=0.01，标准化，无 PCA，64 维 | 0.983333（354/360） | 0.983242 | 6 | 0.052449 秒 |
 | 差值 | 同一测试集、同一划分、种子 42 | +0.005556 | +0.005765 | −2 | +0.017990 秒 |
 
-- **精度**：最终模型比基线多对 2 张，Accuracy 提升 0.56 个百分点，Macro-F1 提升 0.0058。增益主要来自 8→1 的错分由 3 次降到 1 次；同时新增 1→4、4→7、9→6、9→7 各 1 次，净减 2 次。
+- **精度**：最终模型比基线多对 2 张，Accuracy 提升 0.56 个百分点，Macro-F1 提升 0.0058。增益主要来自 8→1 的错分由 3 次降到 1 次；同时新增 1→4、4→7、8→4、9→6、9→7 各 1 次，净减 2 次。
 - **代价**：重训耗时从 0.0345 秒升到 0.0524 秒，多 0.018 秒（约 1.52 倍）；两个模型特征维数同为 64，预测阶段只是核函数由线性换成 RBF，输入维度未变。这个量级的开销在课程实验和实际批量预测中都可以接受。
 - **与验证阶段的落差**：验证集上冠军领先 0.83 个百分点，测试集上只领先 0.56 个百分点，方向一致但幅度收缩，属小样本（360 张，1 张 = 0.28 个百分点）下的正常波动，不影响结论。
-- **逐类表现**：基线最弱的是 8（召回 0.8857）和 1（0.9444）；最终模型把 8 的召回提到 0.9429、1 提到 0.9722，仍偏弱的是 9（0.9444）和 8（0.9429）。完整分类报告见 [baseline_test_classification_report.txt](baseline_test_classification_report.txt) 与 [selected_test_classification_report.txt](selected_test_classification_report.txt)，混淆矩阵见 [baseline_test_confusion_matrix.png](baseline_test_confusion_matrix.png)、[selected_test_confusion_matrix.png](selected_test_confusion_matrix.png)（按真实类别行归一化，横轴为预测类别；图标题 `baseline_test` / `selected_test` 分别对应基线 D0 与最终模型）。
+- **逐类表现**：基线最弱的是 8（召回 0.8857）和 1（0.9444）；最终模型把 8 的召回提到 0.9429、1 提到 0.9722，仍偏弱的是 9（0.9444）和 8（0.9429）。完整分类报告见 [baseline_test_classification_report.txt](baseline_test_classification_report.txt) 与 [selected_test_classification_report.txt](selected_test_classification_report.txt)，混淆矩阵见 [baseline_test_confusion_matrix.png](baseline_test_confusion_matrix.png)、[selected_test_confusion_matrix.png](selected_test_confusion_matrix.png)（按真实类别行归一化，横轴为预测类别；图标题 `baseline_test` / `selected_test` 分别对应基线 D0 与最终模型），对应的原始计数 CSV 见 [baseline_test_confusion_counts.csv](baseline_test_confusion_counts.csv) 与 [selected_test_confusion_counts.csv](selected_test_confusion_counts.csv)（真实类别为行、预测类别为列，数值为次数）。
 
 **结论**：正式测试支持采用搜索冠军。它以约 1.5 倍的训练耗时换来测试集 0.56 个百分点的准确率提升，收益为正但幅度有限；±10° 增广的对照则说明盲目加增广会伤害整体指标，两者一并保留在报告中。
