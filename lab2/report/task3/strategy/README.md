@@ -47,7 +47,7 @@ python main.py --task 3 --stage test     --output results/task3_final
 
 - Python 3.12.7（Anaconda）；scikit-learn 1.5.1；scikit-image 0.24.0；numpy 1.26.4；pandas 2.2.2；
   matplotlib 3.9.2；joblib 1.4.2。Windows 11（10.0.26300），Intel Core i9-14900HX（CPU）。
-- 分支 `lab2/D-strategy`，基于 `main` 的 `faea009`（已含 #26、#27）。代码提交号：`2810b79`。
+- 分支 `lab2/D-strategy`，基于 `main` 的 `faea009`（已含 #26、#27）。代码提交号：实验结果由 `2810b79` 产生；审阅修复见 `dac6fc4`，修复后重跑结果除耗时外一致。
 - Fashion-MNIST 官方 IDX 文件；每类抽 1,000 张作开发集（8,000 训练 / 2,000 验证），官方测试集每类抽 200 张
   （共 2,000 张），种子 42。数据指纹 `32810c6e45c28c8487d9717aac075f6674d0063ee68453fc2943f129d7a8e443`，
   与 C 的参照和组长的错例分析一致。
