@@ -31,11 +31,14 @@ python main.py --task 3 --stage refit    --output results/task3_final
 python main.py --task 3 --stage test     --output results/task3_final
 ```
 
-- `validate`：先运行 C 的固定对照与选参，再把 `baseline`、`hog_reference`、`selected` 和 D 锁定的
-  `strategy` 一起写入 `selected_config.json`，然后运行策略扫描（`tasks/task3_strategy.py`）。
+- `validate`：先删除目录中的旧 `selected_config.json`，运行 C 的固定对照与选参，再运行策略扫描
+  （`tasks/task3_strategy.py`）。扫描完整结束、且验证最优等于锁定配置后，才把 `baseline`、`hog_reference`、
+  `selected` 和 `strategy` 一起写入 `selected_config.json`。扫描中断或最优不一致时直接报错，不写配置，
+  因此 refit 无法读取未完成的验证结果。
 - `refit`：在 8,000 训练 + 2,000 验证上重训 4 个模型（公共流程，不改动）。
 - `test`：公共 `evaluate_test` 为每个模型输出分类报告、混淆矩阵和前 8 张错例，然后
   `analyze_test` 只读取测试预测，统计两组类别的双向错分、去向，并画出 8 张两组类别错例。
+  结果目录没有 `strategy` 模型时（如 C 的旧目录），通用测试照常完成，只跳过专项分析并给出提示。
 
 完整产物在本机的 `svm_project/results/task3_final/`（含模型和逐样本预测，不上传）。本目录只放精选证据，
 按阶段分为 `validation/` 和 `test/`。
@@ -250,9 +253,14 @@ Trouser → Dress（细长且中间无缝隙的裤子）和 Shirt → Coat（深
 - `model.py`：`build_pipeline` 新增 `feature == "hog_pixels"` 分支，用 `pixel_balance` 控制平衡。
   `pixels`、`hog` 两条路径不变。规范约定 `model.py` 的公共改动由 B 统一提交；B 的 #26 没有改 `model.py`，
   所以由 D 直接提交这个分支，请组长审阅、B 知悉。
-- `tasks/task3.py`（D 负责）：`validate` 在 `selected_config.json` 中增加 `"strategy"`，
-  `test` 结束后调用 `analyze_test`。C 的 `baseline`、`hog_reference`、`selected` 含义不变。
+- `tasks/task3.py`（D 负责）：`validate` 先完成策略扫描并核对锁定配置，再写入含 `"strategy"` 的
+  `selected_config.json`；`test` 结束后，目录含 `strategy` 时调用 `analyze_test`，否则跳过。
+  C 的 `baseline`、`hog_reference`、`selected` 含义不变。
 - 公共 `train.py`、`test.py`、`visualize.py` 未改动；`checks/test_workflow.py` 通过。
+- 新增 `checks/test_task3_strategy.py`（D）：回归检查上述两个守卫。共 4 项：扫描中断后不留配置；
+  验证最优与锁定配置不一致时报错且不写配置；配置只在扫描完成后写出；旧结果目录测试时跳过专项分析。
+  使用随机小图，不依赖 Fashion-MNIST 原始文件。在 `svm_project` 下运行
+  `python -m unittest discover -s checks` 即可。
 - 锁定配置：`{"feature": "hog_pixels", "kernel": "linear", "C": 0.1, "pixel_balance": true}`。
   **不要**再加 `"standardize"`：整体标准化已作为对照验证过（最高 0.8719），效果更差。
 

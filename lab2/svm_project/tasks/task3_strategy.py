@@ -17,8 +17,10 @@
 - validation_<model>/              参照、最优 HOG、锁定策略的验证分类报告、混淆矩阵和错例
 
 公共 model.py 已有 feature=="hog_pixels" 分支，与本模块 _build 构造的模型一致。
-锁定的策略配置 LOCKED_STRATEGY 由 tasks/task3.py 以 "strategy" 写入 selected_config.json，
-refit/test 照常执行；test 之后 analyze_test 只读取预测结果，不做任何拟合或选参。
+run_strategy_comparison 在扫描完成且验证最优等于 LOCKED_STRATEGY 时才返回，否则抛错；
+tasks/task3.py 只在它成功返回后才以 "strategy" 写入 selected_config.json。
+test 之后 analyze_test 只读取预测结果，不做任何拟合或选参；结果目录没有策略模型时由
+tasks/task3.py 跳过。
 """
 from itertools import product
 
@@ -182,12 +184,13 @@ def run_strategy_comparison(cfg, data):
         write_evaluation(cfg.output, f"validation_{name}", pred, Xva, yva,
                          FASHION_NAMES, cfg.error_count)
 
-    if best_strategy != LOCKED_NAME:
-        print(f"警告：本次验证最优策略为 {best_strategy}，与锁定的 {LOCKED_NAME} 不同，"
-              "请复核后再 refit。", flush=True)
     print(f"Best HOG: {best_hog}; best strategy: {best_strategy}", flush=True)
     print("Strategy comparison written to", cfg.output, flush=True)
-    return rows
+    # 锁定配置必须等于本次验证最优；不一致时停止，调用方不会写出 selected_config.json。
+    if best_strategy != LOCKED_NAME:
+        raise ValueError(f"本次验证最优策略为 {best_strategy}，与锁定的 {LOCKED_NAME} 不同。"
+                         "请复核验证结果并经组长确认后更新 LOCKED_STRATEGY，再重新运行 validate。")
+    return best_strategy
 
 
 def analyze_test(cfg, data, baseline="baseline", final="strategy", reference="hog_reference"):
