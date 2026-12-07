@@ -32,9 +32,9 @@ python main.py --task 3 --stage test     --output results/task3_final
 ```
 
 - `validate`：先删除目录中的旧 `selected_config.json`，运行 C 的固定对照与选参，再运行策略扫描
-  （`tasks/task3_strategy.py`）。扫描完整结束、且验证最优等于锁定配置后，才把 `baseline`、`hog_reference`、
-  `selected` 和 `strategy` 一起写入 `selected_config.json`。扫描中断或最优不一致时直接报错，不写配置，
-  因此 refit 无法读取未完成的验证结果。
+  （`tasks/task3_strategy.py`）。扫描完整结束、且验证赢家的参数字典与锁定配置逐项相同后，才把 `baseline`、
+  `hog_reference`、`selected` 和 `strategy` 一起写入 `selected_config.json`；写入的 `strategy` 就是这份通过核对的
+  赢家参数。扫描中断或参数不一致时直接报错，不写配置，因此 refit 无法读取未完成或未核对的验证结果。
 - `refit`：在 8,000 训练 + 2,000 验证上重训 4 个模型（公共流程，不改动）。
 - `test`：公共 `evaluate_test` 为每个模型输出分类报告、混淆矩阵和前 8 张错例，然后
   `analyze_test` 只读取测试预测，统计两组类别的双向错分、去向，并画出 8 张两组类别错例。
@@ -105,17 +105,19 @@ python main.py --task 3 --stage test     --output results/task3_final
 | Sneaker | 0.900 | 0.927 | 0.958 | +0.031 |
 | Shirt | 0.606 | 0.660 | 0.688 | +0.028 |
 | Coat | 0.749 | 0.796 | 0.817 | +0.021 |
-| Sandal | 0.923 | 0.946 | 0.967 | +0.021 |
+| Sandal | 0.923 | 0.946 | 0.967 | +0.020 |
 | Pullover | 0.790 | 0.832 | 0.850 | +0.018 |
 | Ankle boot | 0.929 | 0.944 | 0.960 | +0.016 |
 | T-shirt/top | 0.801 | 0.826 | 0.840 | +0.014 |
-| Bag | 0.975 | 0.978 | 0.982 | +0.004 |
+| Bag | 0.975 | 0.978 | 0.982 | +0.005 |
 | Dress | 0.851 | 0.879 | 0.881 | +0.002 |
 | Trouser | 0.982 | 0.980 | 0.982 | +0.002 |
 
 **受益与退步**（策略 − 最优 HOG，见逐类 CSV 的 precision / recall）：受益最多的是 Sneaker（F1 +0.031）、
 Shirt（+0.028）、Coat（+0.021）；10 类 F1 都没有下降。退步只有两处，各差 1 张：Dress 召回率
 0.930 → 0.925（少对 1 张），目标方向 Shirt → Pullover 18 → 19 次（见下表）。
+
+Δ 由未取整的 F1 计算，可能与表中三位小数直接相减相差 0.001。
 
 验证混淆矩阵：[最优 HOG](validation/hog_C0.1/confusion_matrix.png) ·
 [策略](validation/hog_pixels_bal_C0.1/confusion_matrix.png)（目录内另有分类报告和计数表）。
@@ -177,6 +179,8 @@ Pullover → Coat 为 13 → 14 → 9，Shirt 的正确数为 117 → 126 → 13
 | Sneaker | 0.914 | 0.930 | 0.933 | +0.003 |
 | Bag | 0.929 | 0.960 | 0.972 | +0.013 |
 | Ankle boot | 0.936 | 0.958 | 0.953 | −0.005 |
+
+Δ 由未取整的 F1 计算，可能与表中三位小数直接相减相差 0.001。
 
 相对像素基线，10 类 F1 全部提高，Shirt 提高最多（+0.133）。相对最优 HOG，8 类提高，T-shirt/top 和
 Ankle boot 略降。Shirt 召回率为 0.505（基线）→ 0.670（最优 HOG）→ 0.695（最终），但精确率从 0.702 降到 0.681，
@@ -256,9 +260,12 @@ Trouser → Dress（细长且中间无缝隙的裤子）和 Shirt → Coat（深
 - `tasks/task3.py`（D 负责）：`validate` 先完成策略扫描并核对锁定配置，再写入含 `"strategy"` 的
   `selected_config.json`；`test` 结束后，目录含 `strategy` 时调用 `analyze_test`，否则跳过。
   C 的 `baseline`、`hog_reference`、`selected` 含义不变。
+- `tasks/task3_strategy.py` 的验证扫描通过公共 `build_pipeline` 构造候选模型，与 refit 重建模型是同一段代码，
+  所以通过核对的参数字典对应的就是验证时评价的那个模型。
 - 公共 `train.py`、`test.py`、`visualize.py` 未改动；`checks/test_workflow.py` 通过。
-- 新增 `checks/test_task3_strategy.py`（D）：回归检查上述两个守卫。共 4 项：扫描中断后不留配置；
-  验证最优与锁定配置不一致时报错且不写配置；配置只在扫描完成后写出；旧结果目录测试时跳过专项分析。
+- 新增 `checks/test_task3_strategy.py`（D）：回归检查上述守卫。共 7 项：扫描中断后不留配置；
+  验证赢家与锁定配置不一致时报错且不写配置；赢家名称相同、只有参数（C）不同时也拒绝；写入的 `strategy`
+  等于通过核对的赢家参数；验证扫描的锁定候选与 refit 重建的模型结构相同；配置只在扫描完成后写出；旧结果目录测试时跳过专项分析。
   使用随机小图，不依赖 Fashion-MNIST 原始文件。在 `svm_project` 下运行
   `python -m unittest discover -s checks` 即可。
 - 锁定配置：`{"feature": "hog_pixels", "kernel": "linear", "C": 0.1, "pixel_balance": true}`。
