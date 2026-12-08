@@ -30,6 +30,11 @@ def build_pipeline(parameters, settings):
             steps.append(FunctionTransformer(pixels))
         elif feature == "hog":
             steps.append(FunctionTransformer(hog_features, kw_args=settings["hog"]))
+        elif feature == "hog_pixels":
+            # Task 3 D 的策略：HOG + 像素 PCA 融合，实现见 tasks/task3_features.py。
+            from tasks.task3_features import HogPixelFusion
+            steps.append(HogPixelFusion(**settings["hog"],
+                                        balance=parameters.get("pixel_balance", False)))
         else:
             raise ValueError(f"未知特征：{feature}")
     if parameters.get("standardize", False):

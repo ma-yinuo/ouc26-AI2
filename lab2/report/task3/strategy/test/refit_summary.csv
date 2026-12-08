@@ -1,0 +1,5 @@
+﻿model,file,sha256,parameters,dimensions,fit_seconds
+baseline,models/baseline.joblib,fd0e45d36bd620c9a49e816821d0aeeb83982c0a90c1b695d550d0b3d1b52e55,"{'feature': 'pixels', 'kernel': 'linear', 'C': 1}",784,2.9423079999396577
+hog_reference,models/hog_reference.joblib,a9996e295ad31a78b230941b342e8ad1dbcdcd23563cd92b8cc52a9db5ea32da,"{'feature': 'hog', 'kernel': 'linear', 'C': 1}",1296,8.578188300016336
+strategy,models/strategy.joblib,3900f22292d92938cbf0e177e9548135b0c7ef2db6626f2e0fe64c597a2678f9,"{'feature': 'hog_pixels', 'kernel': 'linear', 'C': 0.1, 'pixel_balance': True}",1540,10.064371399930678
+selected,models/selected.joblib,1636af2468cb0161e99f3e22d339b9190191a5e0088a2b6a3a72bec30e6145b5,"{'feature': 'hog', 'kernel': 'linear', 'C': 0.1}",1296,8.868561599985696
