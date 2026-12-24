@@ -1,0 +1,43 @@
+{
+  "experiment_id": "A1",
+  "owner": "A",
+  "seed": 42,
+  "status": "completed",
+  "baseline_commit": "c9daad9",
+  "git_commit": "3cc280fef76221ed28e5bc912aef8bb15bd56ee1-dirty",
+  "environment": {
+    "python": "3.13.0",
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu"
+  },
+  "device": "cpu",
+  "hardware": "Intel(R) Core(TM) i7-14650HX",
+  "data_root": "D:\\2026秋\\人工智能\\实验\\ouc26-AI2\\lab3\\.local\\baseline\\datasets\\beans",
+  "class_to_idx": {
+    "angular_leaf_spot": 0,
+    "bean_rust": 1,
+    "healthy": 2
+  },
+  "train_samples": 1034,
+  "validation_samples": 133,
+  "test_samples": 128,
+  "selected_epoch": 10,
+  "val_loss": 0.49073354855067747,
+  "val_accuracy": 0.7819548872180451,
+  "parameters": 2121251,
+  "training_seconds": 116.7961522000005,
+  "timing": "全部训练轮次及逐轮验证，排除初始化、写盘、重载复核、测试和绘图；与 B 的口径一致",
+  "selection": "最低 val_loss，并列取最早轮次（B train.fit）",
+  "checkpoint": {
+    "path": "D:\\2026秋\\人工智能\\实验\\ouc26-AI2\\lab3\\.local\\checkpoints\\A1-seed-42-epoch10-best.pt",
+    "sha256": "d50ca5edb3f9d80e2e452970adbdb5b42896174f80fc4619bb6465fe752d9ec0",
+    "attachment_link": "https://github.com/ma-yinuo/ouc26-AI2/releases/download/lab3-a-checkpoints/A1-seed-42-epoch10-best.pt"
+  },
+  "figures": {
+    "history": "figures/history.png",
+    "confusion_matrix": "figures/confusion_matrix.png",
+    "examples_correct": "figures/examples-correct.png",
+    "examples_wrong": "figures/examples-wrong.png",
+    "augmentation_preview": "figures/augmentation-preview.png"
+  }
+}

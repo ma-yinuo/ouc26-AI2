@@ -1,0 +1,105 @@
+{
+  "experiment_id": "A1",
+  "owner": "A",
+  "seed": 42,
+  "baseline_config": {
+    "data_dir": "datasets/beans",
+    "output_dir": "outputs",
+    "image_size": 128,
+    "batch_size": 32,
+    "num_classes": 3,
+    "model_name": "simple",
+    "augmentation": true,
+    "epochs": 10,
+    "learning_rate": 0.001,
+    "optimizer_name": "Adam",
+    "seed": 42,
+    "device": null,
+    "augmentation_strategy": "custom",
+    "use_batchnorm": null,
+    "dropout": null,
+    "scheduler_name": null,
+    "early_stopping_patience": null,
+    "weight_decay": 0.0,
+    "use_class_weights": false,
+    "sampler_strategy": null
+  },
+  "baseline_config_source": "baseline-config.py:baseline",
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "source": "baseline-transforms:transforms.py"
+  },
+  "augmentation": {
+    "experiment_id": "A1",
+    "owner": "A",
+    "name": "custom_lesion_preserving",
+    "description": "自拟温和增强（病斑保留，自主组合一）",
+    "resize": [
+      128,
+      128
+    ],
+    "random_resized_crop": null,
+    "horizontal_flip": 0.5,
+    "rotation_degrees": 10,
+    "rotation_fill": 0,
+    "rotation_padding_mode": "constant",
+    "color_jitter": {
+      "brightness": 0.1,
+      "contrast": 0.1,
+      "saturation": 0.0,
+      "hue": 0.0
+    },
+    "random_erasing": false,
+    "lesion_preservation": "不做裁剪/擦除与饱和度扰动，仅用小幅几何与亮度对比度变化降低姿态/光照依赖；旋转不扩边，可能引入少量黑色角区，需在增强示例中核查该边缘风险。"
+  },
+  "eval_transform": {
+    "resize": [
+      128,
+      128
+    ],
+    "to_tensor": true,
+    "normalize": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "deterministic": true,
+    "same_as_baseline": true
+  },
+  "optimization": {
+    "criterion": "CrossEntropyLoss",
+    "optimizer": "Adam",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "epochs": 10,
+    "batch_size": 32,
+    "selection": "lowest val_loss, tie -> earlier epoch (B train.fit)",
+    "early_stopping": false,
+    "scheduler": "none",
+    "sampler": "none"
+  },
+  "runtime": {
+    "device": "cpu",
+    "num_workers": 0,
+    "baseline_root": "D:\\2026秋\\人工智能\\实验\\ouc26-AI2\\lab3\\.local\\baseline",
+    "data_root": "D:\\2026秋\\人工智能\\实验\\ouc26-AI2\\lab3\\.local\\baseline\\datasets\\beans",
+    "output_dir": "D:\\2026秋\\人工智能\\实验\\ouc26-AI2\\lab3\\experiments\\A1\\seed-42"
+  },
+  "status": "completed"
+}
