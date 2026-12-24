@@ -1,9 +1,9 @@
 # L1 检查点与恢复
 
-状态：本地训练与评价完成，尚未发布远程附件。模型二进制不进入 Git。
+状态：代码与实验材料已提交 [PR #33](https://github.com/ma-yinuo/ouc26-AI2/pull/33)，模型 ZIP 已在本地校验，远程附件尚未发布。模型二进制不进入 Git。
 
 - 本地权重：`lab3/plant_disease_cnn_assignment/outputs/L1/seed-42/best.pt`
-- [本地交付 ZIP](../../../plant_disease_cnn_assignment/outputs/L1/seed-42/L1-OptimizedCNN-seed42-epoch10.zip)：包内为 best.pt 和 run.json；推送 PR 时另附此文件或发布为可访问附件，并在此补远程地址。
+- 本地交付 ZIP：`lab3/plant_disease_cnn_assignment/outputs/L1/seed-42/L1-OptimizedCNN-seed42-epoch10.zip`，包内为 best.pt 和 run.json；不随 Git 克隆分发，由组长另行共享，收到后先核对下列校验值。取得远程附件后在此补充地址。
 - ZIP 字节数：92021；SHA-256：`de6e1f3edd2b4706b2d294afafb00f45753ce953cf08c25abb478383027c15a8`。
 - best.pt 字节数：99235；SHA-256：`2ffb308af0399c079e8c2204c49d5c0f7ca14990c9d7e2786eeff01929de05a0`。
 - 所选轮次：10；验证 loss=0.703257156；验证 Accuracy=69.92481203%。

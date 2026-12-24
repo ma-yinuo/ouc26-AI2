@@ -44,4 +44,4 @@ python -B -X utf8 -m tasks.lightweight.run evaluate --checkpoint outputs/L1/seed
 
 ## 交付状态
 
-模型、独立入口、检查、正式实验、分析和对应报告小节均已本地完成。远程检查点附件、个人分支推送及 PR 尚未发布；全组总表和最终报告仍需等待 A/C/D 完整交付。本次不因看到测试成绩而继续调参或重跑 E0。
+模型、独立入口、检查、正式实验、分析和对应报告小节已推送至 `lab3-leader-lightweight`，见 [草稿 PR #33](https://github.com/ma-yinuo/ouc26-AI2/pull/33)，尚未合并。模型 ZIP 已在本地校验，远程检查点附件尚未发布；全组总表和最终报告仍需等待 A/C/D 完整交付。本次不因看到测试成绩而继续调参或重跑 E0。
