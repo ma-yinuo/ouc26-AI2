@@ -1,0 +1,2 @@
+# test.py 对照 run.json 按字节验证清单，Windows 检出时也必须保留 LF。
+data_manifest.csv text eol=lf

@@ -1,0 +1,71 @@
+{
+  "class_to_idx": {
+    "angular_leaf_spot": 0,
+    "bean_rust": 1,
+    "healthy": 2
+  },
+  "splits": {
+    "train": {
+      "count": 1034,
+      "class_counts": {
+        "angular_leaf_spot": 345,
+        "bean_rust": 348,
+        "healthy": 341
+      },
+      "images": [
+        32,
+        3,
+        128,
+        128
+      ],
+      "labels": [
+        32
+      ]
+    },
+    "val": {
+      "count": 133,
+      "class_counts": {
+        "angular_leaf_spot": 44,
+        "bean_rust": 45,
+        "healthy": 44
+      },
+      "images": [
+        32,
+        3,
+        128,
+        128
+      ],
+      "labels": [
+        32
+      ]
+    },
+    "test": {
+      "count": 128,
+      "class_counts": {
+        "angular_leaf_spot": 43,
+        "bean_rust": 43,
+        "healthy": 42
+      },
+      "images": [
+        32,
+        3,
+        128,
+        128
+      ],
+      "labels": [
+        32
+      ]
+    }
+  },
+  "valid_count": 1295,
+  "source_formats": {
+    "500x500 RGB": 1295
+  },
+  "unique_sha256": 1295,
+  "excluded": [
+    {
+      "path": "train/healthy/healthy_train.120tore",
+      "reason": "UnidentifiedImageError"
+    }
+  ]
+}

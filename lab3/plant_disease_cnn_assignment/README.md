@@ -2,7 +2,7 @@
 
 使用 Beans 图像区分健康叶片、角斑病和豆锈病。先阅读 [作业清单](ASSIGNMENT.md)，再从 config.py 和 data.py 开始。配套任务书规定实验内容，代码中的函数签名是实现建议。
 
-本组的分工、选做加分实验、接口和材料交付路径见 [Lab 3 小组入口](../README.md)。其中新增配置与独立评价命令属于后续实现约定，当前框架仍需补全。
+本组的分工、选做加分实验、接口和材料交付路径见 [Lab 3 小组入口](../README.md)。E0 已完成。接收代码或权重请先看 [B 的基线交接说明](../docs/baseline-handoff.md)，解压附件后运行 `python check_handoff.py` 即可验收。
 
 ## 使用框架
 
@@ -14,7 +14,7 @@ python -m pip install -r requirements.txt
 
 图片另行准备，按 [数据目录说明](datasets/README.md) 放入 datasets/beans，保留官方划分。可从 [Beans 文件列表](https://huggingface.co/datasets/AI-Lab-Makerere/beans/tree/main/data) 获取 train.zip、validation.zip 和 test.zip。将解压后的 validation 目录改名为 val，确保各划分目录下直接放置三个类别文件夹。
 
-代码中已给出 ImageFolder 加载示例、基础与增强变换、SimpleCNN、ImprovedCNN 和类别加权示例。标有 NotImplementedError 的位置留给学生填写。首次执行会在未实现的函数处停止。只需实现当前实验用到的接口。
+代码中已给出 ImageFolder 加载示例、基础与增强变换、SimpleCNN、ImprovedCNN 和类别加权示例。E0 所需接口已实现，剩余 NotImplementedError 属于其他任务的可选扩展。
 
 ## 从数据到结果
 
@@ -25,7 +25,7 @@ python -m pip install -r requirements.txt
 5. 比较增强前后的验证集和测试集表现时，保持网络结构一致。参考 ImprovedCNN 还调整了通道数与池化方式，整体变化不能单独归因于 BatchNorm 或 Dropout。
 6. 对比表可手工整理，也可以使用 experiments.py。分别记录验证集和测试集准确率，并结合参数量与训练时间讨论计算代价。可从 fit 的结果取 val_accuracy，用测试结果的 accuracy 填写 test_accuracy。
 
-补全所需函数后，在项目目录运行以下命令。可按实验方案修改配置后再次运行。
+仅在需要重训 E0 时运行以下命令。复核已交付模型无需重训，详见上方交接说明。
 
 ```bash
 python main.py
