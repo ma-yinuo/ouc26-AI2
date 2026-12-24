@@ -1,0 +1,25 @@
+Command: python -B -X utf8 -m tasks.lightweight.test_run
+test_config_preserves_baseline_conditions_except_model (__main__.LightweightRunnerTests.test_config_preserves_baseline_conditions_except_model) ... ok
+test_saved_l1_reloads_raw_logits_without_baseline_factory (__main__.LightweightRunnerTests.test_saved_l1_reloads_raw_logits_without_baseline_factory) ... ok
+test_summary_belongs_to_l1_not_e0 (__main__.LightweightRunnerTests.test_summary_belongs_to_l1_not_e0) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.044s
+
+OK
+
+Exit code: 0
+
+Command: python -B -X utf8 tasks/lightweight/test_model.py
+test_backbone_preserves_baseline_features_with_same_weights (__main__.LightweightModelTests.test_backbone_preserves_baseline_features_with_same_weights) ... ok
+test_cross_entropy_gradients_reach_backbone_without_weight_updates (__main__.LightweightModelTests.test_cross_entropy_gradients_reach_backbone_without_weight_updates) ... ok
+test_forward_returns_raw_logits_for_cross_entropy (__main__.LightweightModelTests.test_forward_returns_raw_logits_for_cross_entropy) ... ok
+test_parameter_budget_matches_head_only_replacement (__main__.LightweightModelTests.test_parameter_budget_matches_head_only_replacement) ... ok
+test_rgb_batches_produce_finite_class_logits (__main__.LightweightModelTests.test_rgb_batches_produce_finite_class_logits) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.185s
+
+OK
+
+Exit code: 0

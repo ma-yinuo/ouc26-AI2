@@ -1,0 +1,12 @@
+{
+  "configuration_matches_e0_except_model": true,
+  "prediction_metrics_recomputed": true,
+  "selected_epoch_verified": true,
+  "checkpoint_and_archive_verified": true,
+  "runtime_source_hashes_verified": true,
+  "local_document_links_verified": true,
+  "e0_retrained": false,
+  "test_used_for_selection": false,
+  "accuracy": 0.6796875,
+  "macro_f1": 0.6739333257480942
+}

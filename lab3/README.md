@@ -1,6 +1,6 @@
 # Lab 3：CNN 植物叶片病害识别
 
-本组按完整 Task 或独立实验子任务分工。每人对自己那一块的实现、训练、评价、绘图、分析和报告小节负责到底；不设常驻协作者，不设全组统一跑实验或统一画图的人。当前已完成规划，组长已实现 L1 轻量模型并通过合成输入检查；公共框架尚未补全，正式实验尚未运行。组长当前进度见 [L1 准备阶段分析](experiments/L1/preflight/analysis.md)。
+本组按完整 Task 或独立实验子任务分工。每人对自己那一块的实现、训练、评价、绘图、分析和报告小节负责到底；不设常驻协作者，不设全组统一跑实验或统一画图的人。B 的基线已通过 PR #32 合入；组长已完成 L1 模型、正式训练、测试、图表与对应报告小节。L1 参数显著减少但测试效果下降，详见 [L1 正式分析](experiments/L1/seed-42/analysis.md)。全组其他实验与最终整合仍按各自交付推进。
 
 ## 依据与范围
 
@@ -32,6 +32,6 @@
 
 代码工程为 `lab3/plant_disease_cnn_assignment/`。后续各优化任务在工程内独立任务目录扩展，自己的材料统一放 `lab3/experiments/<ID>/seed-42/`，其中包含自己的评价和图表；不再设置由 D 维护的集中 evaluation 目录。报告章节放 `lab3/report/sections/`。
 
-数据当前在 `datasets/{train,validation,test}`，默认代码要求 `datasets/beans/{train,val,test}`；由 B 在基线任务中统一并核查官方划分。本轮不移动图片。按常见图片扩展名统计为 1034/133/128，训练 healthy 另有非标准扩展名文件 `healthy_train.120tore`，由 B 核查；最终以解码检查为准。
+数据入口统一为 `datasets/beans/{train,val,test}`，准备方式见 [B 基线交接](docs/baseline-handoff.md)。本机保留原始 `datasets/{train,validation,test}`，使用目录联接映射到标准入口；1295 张有效图片与 B 清单摘要一致。`healthy_train.120tore` 已由 B 核查为无法解码的非标准文件，不计入有效样本。
 
 原工程 `outputs/*` 被 Git 忽略，正式共享材料应转存上述 experiments 目录。检查点通过可访问附件或链接交付，记录 SHA-256，不直接提交大二进制和原始图片。

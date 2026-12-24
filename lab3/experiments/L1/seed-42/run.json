@@ -1,0 +1,58 @@
+{
+  "experiment_id": "L1",
+  "owner": "组长",
+  "seed": 42,
+  "status": "test_completed",
+  "git_commit": "16d3b9d68d81d0a70b92700c2668ec20acd9a50c",
+  "project_dirty": true,
+  "source_sha256": {
+    "config.py": "2ab2cb90ab8a733dd5d50a6aadefdb2be80423bb72f9db033e5e9b4c70ff5ef6",
+    "data.py": "69fef4a351fb7489f7967e7bc88bac4e617041e9c6463a5a2d0d17df89ba9e38",
+    "transforms.py": "10b968e3001e091be618113ccf57d0d274bfab35b124d491be542c1134cddf21",
+    "models/__init__.py": "f942c9f3c390da788b1a5b54f3c100b86002b56def9c7db395b0416248fef4fa",
+    "models/simple_cnn.py": "761972d08bd252396fcec719324a29ccf2c4053f92d2037e2f650a1cc919851e",
+    "main.py": "e76e3e081de318722bf766e8d45f13bffb8b5dfcc66255942e59f9e608ad510a",
+    "train.py": "12c459d92d9534e8fa9645dbf92fd3a71d40cf7322583cc1e6ea5ca8e8291464",
+    "records.py": "3e2aed7927f7910309018cde00d7c0ff62d05170a9c85ea53e7521463812a615",
+    "models/optimized_cnn.py": "bf9292a89662434dfab488f7684c928ff413a5131554078e4a10c2532d247d2a",
+    "tasks/lightweight/run.py": "c3b5d251220c21902fe6f422b3610d600dac00f81bb4d120e1546f03c01866aa"
+  },
+  "manifest_sha256": "4a5d100ab4b5b21410fadf74917844e092de5b62b60db65c162fb0b90aac8de8",
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.9.1+cpu",
+    "torchvision": "0.24.1+cpu",
+    "numpy": "2.1.3",
+    "pillow": "11.1.0",
+    "platform": "Windows-11-10.0.26100-SP0"
+  },
+  "device": "cpu",
+  "hardware": "AMD Ryzen 7 8745H with Radeon 780M Graphics",
+  "torch_threads": 8,
+  "class_to_idx": {
+    "angular_leaf_spot": 0,
+    "bean_rust": 1,
+    "healthy": 2
+  },
+  "train_samples": 1034,
+  "validation_samples": 133,
+  "timing": "全部训练轮次及逐轮验证，排除初始化、写盘、重载复核、测试和绘图",
+  "selection": "最低 val_loss，并列取最早轮次",
+  "baseline_source_commit": "c9daad92294086716b2a7497a06481f0e8b920ef",
+  "trainable_parameters": 23779,
+  "baseline_checkpoint_sha256": "857510fecefc5fb8fdccaced830bb04604bef2db89279fd1bcb5150e099ea68c",
+  "test_used_for_selection": false,
+  "selected_epoch": 10,
+  "val_loss": 0.7032571555976581,
+  "val_accuracy": 0.6992481203007519,
+  "parameters": 23779,
+  "training_seconds": 107.34652690000075,
+  "checkpoint_sha256": "2ffb308af0399c079e8c2204c49d5c0f7ca14990c9d7e2786eeff01929de05a0",
+  "test_samples": 128,
+  "evaluation_sha256": {
+    "test.py": "09c8bc089efce96f14919c36647f910e4df408fda43350a6c667173cc74ba75f",
+    "visualize.py": "52ede34c0688251205934dad2c30c92e1fe51e9aa1853ffa44c6ed1ccf9a2394",
+    "tasks/lightweight/run.py": "c3b5d251220c21902fe6f422b3610d600dac00f81bb4d120e1546f03c01866aa"
+  },
+  "source_worktree_note": "训练源码已提交为 16d3b9d68d81d0a70b92700c2668ec20acd9a50c；project_dirty 来自工程内未跟踪的原始数据目录。精确运行源码字节见 source_sha256。"
+}
