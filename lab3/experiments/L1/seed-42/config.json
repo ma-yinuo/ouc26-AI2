@@ -1,0 +1,22 @@
+{
+  "data_dir": "datasets/beans",
+  "output_dir": "outputs",
+  "image_size": 128,
+  "batch_size": 32,
+  "num_classes": 3,
+  "model_name": "optimized",
+  "augmentation": false,
+  "epochs": 10,
+  "learning_rate": 0.001,
+  "optimizer_name": "Adam",
+  "seed": 42,
+  "device": "cpu",
+  "augmentation_strategy": null,
+  "use_batchnorm": null,
+  "dropout": null,
+  "scheduler_name": null,
+  "early_stopping_patience": null,
+  "weight_decay": 0.0,
+  "use_class_weights": false,
+  "sampler_strategy": null
+}

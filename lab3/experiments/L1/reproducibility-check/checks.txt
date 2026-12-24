@@ -1,0 +1,20 @@
+Command: python -B -X utf8 -m unittest tasks.lightweight.test_run tasks.lightweight.test_model -v
+test_config_preserves_baseline_conditions_except_model (tasks.lightweight.test_run.LightweightRunnerTests.test_config_preserves_baseline_conditions_except_model) ... ok
+test_default_reproductions_get_distinct_directories (tasks.lightweight.test_run.LightweightRunnerTests.test_default_reproductions_get_distinct_directories) ... ok
+test_existing_explicit_directory_is_not_overwritten (tasks.lightweight.test_run.LightweightRunnerTests.test_existing_explicit_directory_is_not_overwritten) ... ok
+test_formal_results_and_children_cannot_be_training_targets (tasks.lightweight.test_run.LightweightRunnerTests.test_formal_results_and_children_cannot_be_training_targets) ... ok
+test_fresh_reproduction_preserves_published_results (tasks.lightweight.test_run.LightweightRunnerTests.test_fresh_reproduction_preserves_published_results) ... ok
+test_saved_l1_reloads_raw_logits_without_baseline_factory (tasks.lightweight.test_run.LightweightRunnerTests.test_saved_l1_reloads_raw_logits_without_baseline_factory) ... ok
+test_summary_belongs_to_l1_not_e0 (tasks.lightweight.test_run.LightweightRunnerTests.test_summary_belongs_to_l1_not_e0) ... ok
+test_backbone_preserves_baseline_features_with_same_weights (tasks.lightweight.test_model.LightweightModelTests.test_backbone_preserves_baseline_features_with_same_weights) ... ok
+test_cross_entropy_gradients_reach_backbone_without_weight_updates (tasks.lightweight.test_model.LightweightModelTests.test_cross_entropy_gradients_reach_backbone_without_weight_updates) ... ok
+test_forward_returns_raw_logits_for_cross_entropy (tasks.lightweight.test_model.LightweightModelTests.test_forward_returns_raw_logits_for_cross_entropy) ... ok
+test_parameter_budget_matches_head_only_replacement (tasks.lightweight.test_model.LightweightModelTests.test_parameter_budget_matches_head_only_replacement) ... ok
+test_rgb_batches_produce_finite_class_logits (tasks.lightweight.test_model.LightweightModelTests.test_rgb_batches_produce_finite_class_logits) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.397s
+
+OK
+
+Exit code: 0

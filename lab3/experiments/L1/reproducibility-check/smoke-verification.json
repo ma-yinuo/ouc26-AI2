@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "epochs": 1,
+  "isolated_run_directory": true,
+  "checkpoint_reload": true,
+  "run_local_metadata_and_history_used_for_evaluation": true,
+  "summary_points_to_reproduction": true,
+  "formal_artifacts_unchanged": true,
+  "included_in_formal_comparison": false
+}
