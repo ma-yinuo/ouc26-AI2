@@ -6,7 +6,7 @@
 
 实验二是 SVM 图像分类。用 PyCharm 打开 `lab2/svm_project`，环境配置、运行命令和组内协作流程见 [Lab 2 实验说明](lab2/svm_project/README.md)。
 
-实验三是 CNN 植物叶片病害识别。项目位于 `lab3/plant_disease_cnn_assignment`，五人分工、选做加分实验矩阵、接口和协作规范见 [Lab 3 小组入口](lab3/README.md)。当前为规划阶段，框架尚未补全，正式实验尚未运行。
+实验三是 CNN 植物叶片病害识别。项目位于 `lab3/plant_disease_cnn_assignment`，五人分工、选做加分实验矩阵、接口和协作规范见 [Lab 3 小组入口](lab3/README.md)。当前已完成分工规划与组长 L1 模型静态检查，公共框架尚未补全，正式实验尚未运行。
 
 ## 文件夹说明
 

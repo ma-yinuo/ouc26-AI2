@@ -1,0 +1,26 @@
+model,layer,type,output_shape,parameters
+SimpleCNN,features.0,Conv2d,"[1, 16, 128, 128]",448
+SimpleCNN,features.1,ReLU,"[1, 16, 128, 128]",0
+SimpleCNN,features.2,MaxPool2d,"[1, 16, 64, 64]",0
+SimpleCNN,features.3,Conv2d,"[1, 32, 64, 64]",4640
+SimpleCNN,features.4,ReLU,"[1, 32, 64, 64]",0
+SimpleCNN,features.5,MaxPool2d,"[1, 32, 32, 32]",0
+SimpleCNN,features.6,Conv2d,"[1, 64, 32, 32]",18496
+SimpleCNN,features.7,ReLU,"[1, 64, 32, 32]",0
+SimpleCNN,features.8,MaxPool2d,"[1, 64, 16, 16]",0
+SimpleCNN,classifier.0,Flatten,"[1, 16384]",0
+SimpleCNN,classifier.1,Linear,"[1, 128]",2097280
+SimpleCNN,classifier.2,ReLU,"[1, 128]",0
+SimpleCNN,classifier.3,Linear,"[1, 3]",387
+OptimizedCNN,features.0,Conv2d,"[1, 16, 128, 128]",448
+OptimizedCNN,features.1,ReLU,"[1, 16, 128, 128]",0
+OptimizedCNN,features.2,MaxPool2d,"[1, 16, 64, 64]",0
+OptimizedCNN,features.3,Conv2d,"[1, 32, 64, 64]",4640
+OptimizedCNN,features.4,ReLU,"[1, 32, 64, 64]",0
+OptimizedCNN,features.5,MaxPool2d,"[1, 32, 32, 32]",0
+OptimizedCNN,features.6,Conv2d,"[1, 64, 32, 32]",18496
+OptimizedCNN,features.7,ReLU,"[1, 64, 32, 32]",0
+OptimizedCNN,features.8,MaxPool2d,"[1, 64, 16, 16]",0
+OptimizedCNN,classifier.0,AdaptiveAvgPool2d,"[1, 64, 1, 1]",0
+OptimizedCNN,classifier.1,Flatten,"[1, 64]",0
+OptimizedCNN,classifier.2,Linear,"[1, 3]",195
