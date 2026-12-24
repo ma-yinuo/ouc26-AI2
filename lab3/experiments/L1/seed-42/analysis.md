@@ -48,4 +48,4 @@ E0 训练与逐轮验证用时 111.97 秒（AMD Ryzen 9 7940HX with Radeon Graph
 
 ## 复现材料
 
-实际配置、10 轮历史、来源与环境、检查点索引、验证/测试逐图预测、原始混淆矩阵、summary 和四图都保存在本目录。[检查点与本地 ZIP](checkpoint.md)已经生成，远程附件尚未发布。按任务 README 的 train/evaluate 命令可复现训练或只重做推理；原始结果目录有防覆盖保护。
+实际配置、10 轮历史、来源与环境、检查点索引、验证/测试逐图预测、原始混淆矩阵、summary 和四图都保存在本目录。[检查点说明](checkpoint.md)提供远程附件、校验值和恢复命令。按任务 README 的 train/evaluate 命令可在独立的新目录复现训练或只重做推理；原始正式记录保持不变。入口修复与隔离单轮联通检查见[复现检查](../reproducibility-check/README.md)，联通结果不进入正式对比表。

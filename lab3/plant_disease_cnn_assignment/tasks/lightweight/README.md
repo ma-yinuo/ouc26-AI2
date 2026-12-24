@@ -21,20 +21,28 @@ python -B -X utf8 tasks/lightweight/inspect_model.py --output-dir ../experiments
 
 ## 正式运行与恢复
 
-在工程根目录运行以下命令；第一个命令会训练，结果目录已存在时停止，不覆盖本次结果。
+准备好 B 约定的数据后，在工程根目录运行以下命令。训练默认在被忽略的 `outputs/L1/reproductions/run-NNN/` 自动创建新目录，打印实际路径；记录、配置与 best.pt 放在同一目录。仓库已有正式结果不会阻止复现，也不会被覆盖。
 
 ```powershell
 python -B -X utf8 -m tasks.lightweight.run train
-python -B -X utf8 -m tasks.lightweight.run evaluate
 ```
 
-训练只用 train/val，按最低验证损失冻结检查点；第二个命令才评价 test 并绘图。只复核权重时，使用独立输出目录：
+需要固定自己的复现目录时可显式指定。该目录必须不存在，且不得覆盖、包含或位于正式结果目录中。训练只用 train/val，按最低验证损失冻结检查点，随后用同一个 `--run-dir` 评价 test 并绘图：
+
+```powershell
+python -B -X utf8 -m tasks.lightweight.run train --run-dir outputs/L1/reproductions/my-run
+python -B -X utf8 -m tasks.lightweight.run evaluate --run-dir outputs/L1/reproductions/my-run
+```
+
+第二条命令从该运行读取 run.json、history.csv 和 best.pt，结果写入该目录的 evaluation/。对自动分配的目录，将 `my-run` 换成训练时打印的 `run-NNN`。重复使用已有训练目录会报错，保留此前结果。
+
+只复核发布的正式权重时，先按[附件说明](../../../experiments/L1/seed-42/checkpoint.md)下载、校验并解压，然后执行：
 
 ```powershell
 python -B -X utf8 -m tasks.lightweight.run evaluate --checkpoint outputs/L1/seed-42/best.pt --output outputs/L1-recheck
 ```
 
-正式配置直接从 E0 config 的 Config 字段继承，仅把 model_name 改为 optimized。训练记录、配置、环境、预测、指标、对比表与四图保存在 `lab3/experiments/L1/seed-42/`。权重在被忽略的 outputs/L1/seed-42/；[检查点说明](../../../experiments/L1/seed-42/checkpoint.md)记录恢复与本地 ZIP 的校验值，远程附件尚未发布。
+正式配置直接从 E0 config 的 Config 字段继承，仅把 model_name 改为 optimized。原始实验的记录、配置、环境、预测、指标、对比表与四图保存在 `lab3/experiments/L1/seed-42/`，对应训练源码提交 `16d3b9d`；后续入口修复没有重训或改写这些数值。默认不带 `--run-dir` 的 evaluate 使用正式记录，输出默认写入 `outputs/L1-recheck/`，不覆盖正式材料。权重通过 [GitHub 预发布附件](https://github.com/ma-yinuo/ouc26-AI2/releases/tag/lab3-l1-seed42-epoch10)分发，校验值和下载命令见[检查点说明](../../../experiments/L1/seed-42/checkpoint.md)。
 
 ## 结论与限制
 
@@ -44,4 +52,4 @@ python -B -X utf8 -m tasks.lightweight.run evaluate --checkpoint outputs/L1/seed
 
 ## 交付状态
 
-模型、独立入口、检查、正式实验、分析和对应报告小节已推送至 `lab3-leader-lightweight`，见 [草稿 PR #33](https://github.com/ma-yinuo/ouc26-AI2/pull/33)，尚未合并。模型 ZIP 已在本地校验，远程检查点附件尚未发布；全组总表和最终报告仍需等待 A/C/D 完整交付。本次不因看到测试成绩而继续调参或重跑 E0。
+模型、独立入口、检查、正式实验、分析和对应报告小节位于 `lab3-leader-lightweight`，见 [PR #33](https://github.com/ma-yinuo/ouc26-AI2/pull/33)，尚未合并。已补齐检查点下载与独立复现目录，12 项模型/入口检查和隔离的单轮联通检查通过；联通结果不进入正式对比表。完整证据见 [复现检查](../../../experiments/L1/reproducibility-check/README.md)。全组总表和最终报告仍需等待 A/C/D 完整交付，本次未为追求提升调整正式方案或重跑 E0。

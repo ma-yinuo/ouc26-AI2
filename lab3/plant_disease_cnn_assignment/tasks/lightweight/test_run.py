@@ -3,10 +3,12 @@ from dataclasses import asdict
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import torch
 
 from models.optimized_cnn import OptimizedCNN
+from tasks.lightweight import run as runner
 from tasks.lightweight.run import frozen_config, load_l1_checkpoint, make_summary
 
 
@@ -48,6 +50,48 @@ class LightweightRunnerTests(unittest.TestCase):
         self.assertEqual(row["owner"], "组长")
         self.assertEqual(row["model"], "OptimizedCNN")
         self.assertEqual(row["artifact_path"], "lab3/experiments/L1/seed-42/")
+
+    def test_fresh_reproduction_preserves_published_results(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            formal = root / "formal"
+            formal.mkdir()
+            marker = formal / "metrics.json"
+            marker.write_text("published result", encoding="utf-8")
+            with patch.object(runner, "RESULTS", formal):
+                selected = runner.reserve_run_directory(root / "reproduction")
+            self.assertTrue(selected.is_dir())
+            self.assertEqual(marker.read_text(encoding="utf-8"), "published result")
+            self.assertNotEqual(selected, formal)
+
+    def test_default_reproductions_get_distinct_directories(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with patch.object(runner, "REPRODUCTIONS", Path(temp)):
+                first = runner.reserve_run_directory()
+                second = runner.reserve_run_directory()
+            self.assertNotEqual(first, second)
+            self.assertTrue(first.is_dir() and second.is_dir())
+
+    def test_existing_explicit_directory_is_not_overwritten(self):
+        with tempfile.TemporaryDirectory() as temp:
+            target = Path(temp) / "existing"
+            target.mkdir()
+            marker = target / "best.pt"
+            marker.write_bytes(b"keep checkpoint")
+            with self.assertRaises(FileExistsError):
+                runner.reserve_run_directory(target)
+            self.assertEqual(marker.read_bytes(), b"keep checkpoint")
+
+    def test_formal_results_and_children_cannot_be_training_targets(self):
+        with tempfile.TemporaryDirectory() as temp:
+            formal = Path(temp) / "formal"
+            formal.mkdir()
+            with patch.object(runner, "RESULTS", formal):
+                for target in (formal, formal / "new-run"):
+                    with self.subTest(target=target):
+                        with self.assertRaises(ValueError):
+                            runner.reserve_run_directory(target)
+            self.assertFalse((formal / "new-run").exists())
 
 
 if __name__ == "__main__":
