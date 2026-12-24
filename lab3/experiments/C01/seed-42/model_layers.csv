@@ -1,0 +1,16 @@
+name,type,input_shape,output_shape,parameters
+features.0,Conv2d,"[32, 3, 128, 128]","[32, 32, 128, 128]",896
+features.1,Identity,"[32, 32, 128, 128]","[32, 32, 128, 128]",0
+features.2,ReLU,"[32, 32, 128, 128]","[32, 32, 128, 128]",0
+features.3,MaxPool2d,"[32, 32, 128, 128]","[32, 32, 64, 64]",0
+features.4,Conv2d,"[32, 32, 64, 64]","[32, 64, 64, 64]",18496
+features.5,Identity,"[32, 64, 64, 64]","[32, 64, 64, 64]",0
+features.6,ReLU,"[32, 64, 64, 64]","[32, 64, 64, 64]",0
+features.7,MaxPool2d,"[32, 64, 64, 64]","[32, 64, 32, 32]",0
+features.8,Conv2d,"[32, 64, 32, 32]","[32, 128, 32, 32]",73856
+features.9,Identity,"[32, 128, 32, 32]","[32, 128, 32, 32]",0
+features.10,ReLU,"[32, 128, 32, 32]","[32, 128, 32, 32]",0
+features.11,AdaptiveAvgPool2d,"[32, 128, 32, 32]","[32, 128, 1, 1]",0
+classifier.0,Flatten,"[32, 128, 1, 1]","[32, 128]",0
+classifier.1,Dropout,"[32, 128]","[32, 128]",0
+classifier.2,Linear,"[32, 128]","[32, 3]",387
