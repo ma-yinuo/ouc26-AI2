@@ -1,0 +1,20 @@
+{
+  "experiment_id": "S1",
+  "owner": "D",
+  "seed": 42,
+  "status": "completed",
+  "parameters": 94083,
+  "training_seconds": 213.80237230000785,
+  "selected_epoch": 9,
+  "val_loss": 0.5615952297260887,
+  "val_accuracy": 0.7744360902255639,
+  "checkpoint_sha256": "4e8e30b99e11ca4252868966cdebbbe482deeda63882df1633aab8dad07a87ff",
+  "train_samples": 1034,
+  "val_samples": 133,
+  "test_samples": 128,
+  "train_class_counts": [
+    345,
+    348,
+    341
+  ]
+}

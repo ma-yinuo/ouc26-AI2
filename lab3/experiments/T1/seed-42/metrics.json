@@ -1,0 +1,48 @@
+{
+  "accuracy": 0.765625,
+  "precision": 0.7670594200656594,
+  "recall": 0.7663344407530454,
+  "macro_f1": 0.7664799253034547,
+  "class_names": [
+    "angular_leaf_spot",
+    "bean_rust",
+    "healthy"
+  ],
+  "per_class": {
+    "angular_leaf_spot": {
+      "precision": 0.8048780487804879,
+      "recall": 0.7674418604651163,
+      "f1": 0.7857142857142857,
+      "support": 43
+    },
+    "bean_rust": {
+      "precision": 0.6590909090909091,
+      "recall": 0.6744186046511628,
+      "f1": 0.6666666666666666,
+      "support": 43
+    },
+    "healthy": {
+      "precision": 0.8372093023255814,
+      "recall": 0.8571428571428571,
+      "f1": 0.8470588235294118,
+      "support": 42
+    }
+  },
+  "confusion_matrix": [
+    [
+      33,
+      9,
+      1
+    ],
+    [
+      8,
+      29,
+      6
+    ],
+    [
+      0,
+      6,
+      36
+    ]
+  ]
+}
