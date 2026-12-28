@@ -1,0 +1,38 @@
+{
+  "data_dir": "datasets/beans",
+  "output_dir": "outputs",
+  "image_size": 128,
+  "batch_size": 32,
+  "num_classes": 3,
+  "model_name": "improved",
+  "augmentation": true,
+  "epochs": 10,
+  "learning_rate": 0.001,
+  "optimizer_name": "Adam",
+  "seed": 42,
+  "device": "cpu",
+  "augmentation_strategy": "reference",
+  "use_batchnorm": true,
+  "dropout": 0.3,
+  "scheduler_name": null,
+  "early_stopping_patience": null,
+  "weight_decay": 0.0,
+  "use_class_weights": false,
+  "sampler_strategy": null,
+  "experiment_id": "E2",
+  "owner": "C",
+  "model": "ImprovedCNN",
+  "criterion": "CrossEntropyLoss",
+  "normalize_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalize_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "batchnorm": true,
+  "augmentation_detail": "Resize(144), RandomResizedCrop(128, scale=(0.8, 1.0)), RandomHorizontalFlip(0.5), ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2); validation/test use Resize(128)"
+}

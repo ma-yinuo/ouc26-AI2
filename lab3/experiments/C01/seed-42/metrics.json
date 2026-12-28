@@ -1,0 +1,56 @@
+{
+  "accuracy": 0.6875,
+  "precision": 0.6840158285536436,
+  "recall": 0.6884459210040607,
+  "macro_f1": 0.681984681984682,
+  "average": "macro",
+  "zero_division": 0,
+  "class_names": [
+    "angular_leaf_spot",
+    "bean_rust",
+    "healthy"
+  ],
+  "per_class": {
+    "angular_leaf_spot": {
+      "precision": 0.7111111111111111,
+      "recall": 0.7441860465116279,
+      "f1": 0.7272727272727273,
+      "support": 43
+    },
+    "bean_rust": {
+      "precision": 0.6470588235294118,
+      "recall": 0.5116279069767442,
+      "f1": 0.5714285714285714,
+      "support": 43
+    },
+    "healthy": {
+      "precision": 0.6938775510204082,
+      "recall": 0.8095238095238095,
+      "f1": 0.7472527472527473,
+      "support": 42
+    }
+  },
+  "confusion_matrix": [
+    [
+      32,
+      6,
+      5
+    ],
+    [
+      11,
+      22,
+      10
+    ],
+    [
+      2,
+      6,
+      34
+    ]
+  ],
+  "loss": 0.7102044373750687,
+  "test_samples": 128,
+  "selected_epoch": 9,
+  "checkpoint_sha256": "1b6c788e2e377db9d8b13eb288e735ae1ee07d6375b20856c37a246dd53c57c9",
+  "sklearn_version": "1.10.0",
+  "experiment_id": "C01"
+}

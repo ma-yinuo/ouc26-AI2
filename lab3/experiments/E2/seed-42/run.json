@@ -1,0 +1,63 @@
+{
+  "experiment_id": "E2",
+  "owner": "C",
+  "seed": 42,
+  "status": "test_completed",
+  "attempt": null,
+  "git_commit": "1d0757099e25d5bba60891aa81d9c1cc07e00aa1",
+  "project_dirty": false,
+  "baseline_handoff_commit": "c9daad92294086716b2a7497a06481f0e8b920ef",
+  "source_sha256": {
+    "config.py": "15ffc20c34533b11a16c7dae035faea0ca23f45ba5a05b5e62edb51972514ada",
+    "data.py": "9990bb1f51bae062daa55b597b36c3f161c516aa28eb8fd11bc5bca34281b38b",
+    "transforms.py": "10f55817e7ee6078a90828b1da1402e97be4498ed6cd1879abb8963e800b2932",
+    "train.py": "8a60c571380b7492338b00e517691c617d0e818796f7d6e91e88d4dad321ba98",
+    "test.py": "bc1f5682183ae68445759f072d1e3d5d5f3bd0079a050bdcff02256c328535d0",
+    "records.py": "eb47eedb9b9c95c39ffd531e768679e6ac39755431c8699fecf1010a34623be8",
+    "visualize.py": "31840a9f7e8f0fd535a055b3e92b4ca707acd7d2540a608c527b4b8db0e27403",
+    "main.py": "fc384ff494c99c96812d0980d5d1536c1859be51ab688dd18190654e333c2aab",
+    "models/improved_cnn.py": "1aef8992e089b5d8141f8bcd52b59ec372de8babd73f9226902cc30790ae158a",
+    "tasks/model_ablation/configs.py": "f30110a617cbb04f601f15a610ce3920dd276221f1387ac3917e584f28022b3b",
+    "tasks/model_ablation/run.py": "555ced7ed1c847ec493c61c4b4b937925b67c2a9fc231f5b8331e7fb7cbdd842"
+  },
+  "manifest_sha256": "4a5d100ab4b5b21410fadf74917844e092de5b62b60db65c162fb0b90aac8de8",
+  "environment": {
+    "python": "3.12.7",
+    "torch": "2.8.0+cpu",
+    "torchvision": "0.23.0+cpu",
+    "numpy": "2.1.2",
+    "pillow": "13.0.0",
+    "sklearn": "1.10.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "device": "cpu",
+  "hardware": "Intel(R) Core(TM) i9-14900HX",
+  "torch_threads": 8,
+  "class_to_idx": {
+    "angular_leaf_spot": 0,
+    "bean_rust": 1,
+    "healthy": 2
+  },
+  "train_samples": 1034,
+  "validation_samples": 133,
+  "timing": "全部训练轮次及逐轮验证，排除初始化、写盘、重载复核、测试和绘图",
+  "selection": "最低 val_loss，并列取最早轮次",
+  "model": {
+    "name": "ImprovedCNN",
+    "channels": [
+      32,
+      64,
+      128
+    ],
+    "batchnorm": true,
+    "dropout": 0.3,
+    "augmentation": "reference"
+  },
+  "selected_epoch": 6,
+  "val_loss": 0.5847889410149782,
+  "val_accuracy": 0.7669172932330827,
+  "parameters": 94083,
+  "training_seconds": 89.85900349996518,
+  "checkpoint_sha256": "a6ec8c0300ce68493327eeca90d1cf2c79895ec4da4fc1ece54b265f2cdfe585",
+  "test_samples": 128
+}
